@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🎓 College Management System</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="students.html" class="nav-link">Students</a>
+                </li>
+                <li class="nav-item">
+                    <a href="courses.html" class="nav-link">Courses</a>
+                </li>
+                <li class="nav-item">
+                    <a href="attendance.html" class="nav-link">Attendance</a>
+                </li>
+                <li class="nav-item">
+                    <a href="results.html" class="nav-link">Results</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Welcome to the College Management System. Manage students, courses, attendance, and results efficiently.</p>
+            </div>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3 id="totalStudents">Loading...</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <h3 id="totalCourses">Loading...</h3>
+                        <p>Total Courses</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-content">
+                        <h3 id="totalAttendance">Loading...</h3>
+                        <p>Attendance Records</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <h3 id="totalResults">Loading...</h3>
+                        <p>Results Recorded</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <a href="students.html" class="action-btn primary">
+                        <span class="btn-icon">👤</span>
+                        <span class="btn-text">Add Student</span>
+                    </a>
+                    <a href="courses.html" class="action-btn secondary">
+                        <span class="btn-icon">📖</span>
+                        <span class="btn-text">Add Course</span>
+                    </a>
+                    <a href="attendance.html" class="action-btn success">
+                        <span class="btn-icon">✓</span>
+                        <span class="btn-text">Mark Attendance</span>
+                    </a>
+                    <a href="results.html" class="action-btn warning">
+                        <span class="btn-icon">📊</span>
+                        <span class="btn-text">Add Results</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <div class="activity-header">
+                    <h2>Recent Activity</h2>
+                    <button id="refreshActivity" class="btn-refresh">🔄 Refresh</button>
+                </div>
+                
+                <div class="activity-tabs">
+                    <button class="tab-btn active" data-tab="recent-students">Recent Students</button>
+                    <button class="tab-btn" data-tab="recent-results">Recent Results</button>
+                    <button class="tab-btn" data-tab="todays-attendance">Today's Attendance</button>
+                </div>
+
+                <!-- Recent Students Tab -->
+                <div id="recent-students" class="tab-content active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recently Added Students</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentStudentsList" class="activity-list">
+                                <div class="loading">Loading recent students...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Results Tab -->
+                <div id="recent-results" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recently Added Results</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentResultsList" class="activity-list">
+                                <div class="loading">Loading recent results...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Attendance Tab -->
+                <div id="todays-attendance" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Today's Attendance Summary</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="todaysAttendanceList" class="activity-list">
+                                <div class="loading">Loading today's attendance...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Department Overview -->
+            <div class="department-overview">
+                <h2>Department Overview</h2>
+                <div id="departmentStats" class="department-grid">
+                    <div class="loading">Loading department statistics...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 College Management System. Built with HTML, CSS, JavaScript, Node.js & MySQL.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    <script>
+        // Dashboard specific functionality
+        class Dashboard {
+            constructor() {
+                this.init();
+            }
+
+            async init() {
+                await this.loadStatistics();
+                await this.loadRecentActivity();
+                this.setupEventListeners();
+            }
+
+            async loadStatistics() {
+                try {
+                    // Load all statistics in parallel
+                    const [studentsRes, coursesRes, attendanceRes, resultsRes] = await Promise.all([
+                        fetch(`${API_BASE_URL}/students`),
+                        fetch(`${API_BASE_URL}/courses`),
+                        fetch(`${API_BASE_URL}/attendance?limit=1000`),
+                        fetch(`${API_BASE_URL}/results?limit=1000`)
+                    ]);
+
+                    const [studentsData, coursesData, attendanceData, resultsData] = await Promise.all([
+                        studentsRes.json(),
+                        coursesRes.json(),
+                        attendanceRes.json(),
+                        resultsRes.json()
+                    ]);
+
+                    // Update statistics
+                    document.getElementById('totalStudents').textContent = studentsData.count || 0;
+                    document.getElementById('totalCourses').textContent = coursesData.count || 0;
+                    document.getElementById('totalAttendance').textContent = attendanceData.count || 0;
+                    document.getElementById('totalResults').textContent = resultsData.count || 0;
+
+                } catch (error) {
+                    console.error('Error loading statistics:', error);
+                    showMessage('Failed to load dashboard statistics', 'error');
+                }
+            }
+
+            async loadRecentActivity() {
+                try {
+                    // Load recent students
+                    const studentsRes = await fetch(`${API_BASE_URL}/students`);
+                    const studentsData = await studentsRes.json();
+                    this.displayRecentStudents(studentsData.data.slice(0, 5));
+
+                    // Load recent results
+                    const resultsRes = await fetch(`${API_BASE_URL}/results?limit=5`);
+                    const resultsData = await resultsRes.json();
+                    this.displayRecentResults(resultsData.data);
+
+                    // Load today's attendance
+                    const today = new Date().toISOString().split('T')[0];
+                    const attendanceRes = await fetch(`${API_BASE_URL}/attendance/date/${today}`);
+                    const attendanceData = await attendanceRes.json();
+                    this.displayTodaysAttendance(attendanceData.data, attendanceData.summary);
+
+                } catch (error) {
+                    console.error('Error loading recent activity:', error);
+                }
+            }
+
+            displayRecentStudents(students) {
+                const container = document.getElementById('recentStudentsList');
+                if (students.length === 0) {
+                    container.innerHTML = '<div class="no-data">No students found</div>';
+                    return;
+                }
+
+                container.innerHTML = students.map(student => `
+                    <div class="activity-item">
+                        <div class="activity-icon">👤</div>
+                        <div class="activity-details">
+                            <div class="activity-title">${student.full_name}</div>
+                            <div class="activity-meta">${student.department} • ${student.email}</div>
+                        </div>
+                        <div class="activity-time">${new Date(student.created_at).toLocaleDateString()}</div>
+                    </div>
+                `).join('');
+            }
+
+            displayRecentResults(results) {
+                const container = document.getElementById('recentResultsList');
+                if (results.length === 0) {
+                    container.innerHTML = '<div class="no-data">No results found</div>';
+                    return;
+                }
+
+                container.innerHTML = results.map(result => `
+                    <div class="activity-item">
+                        <div class="activity-icon">📊</div>
+                        <div class="activity-details">
+                            <div class="activity-title">${result.student_name} - ${result.course_name}</div>
+                            <div class="activity-meta">Marks: ${result.marks} • Grade: ${result.grade}</div>
+                        </div>
+                        <div class="activity-time">${new Date(result.created_at).toLocaleDateString()}</div>
+                    </div>
+                `).join('');
+            }
+
+            displayTodaysAttendance(attendance, summary) {
+                const container = document.getElementById('todaysAttendanceList');
+                
+                if (attendance.length === 0) {
+                    container.innerHTML = '<div class="no-data">No attendance records for today</div>';
+                    return;
+                }
+
+                const summaryHtml = summary ? `
+                    <div class="attendance-summary">
+                        <div class="summary-stats">
+                            <span class="stat-present">Present: ${summary.present_count}</span>
+                            <span class="stat-absent">Absent: ${summary.absent_count}</span>
+                            <span class="stat-percentage">Attendance: ${summary.attendance_percentage}%</span>
+                        </div>
+                    </div>
+                ` : '';
+
+                const attendanceHtml = attendance.slice(0, 10).map(record => `
+                    <div class="activity-item">
+                        <div class="activity-icon ${record.status === 'Present' ? 'present' : 'absent'}">
+                            ${record.status === 'Present' ? '✓' : '✗'}
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-title">${record.student_name}</div>
+                            <div class="activity-meta">${record.course_name} • ${record.status}</div>
+                        </div>
+                        <div class="activity-time">Today</div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = summaryHtml + attendanceHtml;
+            }
+
+            setupEventListeners() {
+                // Tab switching
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tabId = e.target.dataset.tab;
+                        this.switchTab(tabId);
+                    });
+                });
+
+                // Refresh button
+                document.getElementById('refreshActivity').addEventListener('click', () => {
+                    this.loadRecentActivity();
+                });
+            }
+
+            switchTab(tabId) {
+                // Update tab buttons
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+
+                // Update tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            }
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new Dashboard();
+        });
+    </script>
+</body>
+</html>
